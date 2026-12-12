@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Redmi 12 5G (sky / SM4450 / parrot-ravelin) tree set.
+
+    sky and river are the same device; the codenames differ only in
+    stock firmware naming.
+
+    Sync into a LineageOS 24.0 workspace:
+
+      repo init -u https://github.com/LineageOS/android.git -b lineage-24.0
+      mkdir -p .repo/local_manifests
+      curl -L -o .repo/local_manifests/sky.xml \
+        https://raw.githubusercontent.com/sm4450-river-tibet-project/local_manifests/main/sky.xml
+      repo sync -c -j8 -q
+
+    (An XML comment cannot contain two hyphens in a row, so the sync flags that
+    start with them are left out of this block. Use the plain sync above, or add
+    force-sync / no-clone-bundle / no-tags yourself on the command line.)
+
+    Then:
+
+      source build/envsetup.sh
+      breakfast sky
+      brunch sky
+  -->
+
+  <remote name="sky-org"
+          fetch="https://github.com/sm4450-river-tibet-project"
+          revision="lineage-24.0" />
+
+  <!-- Device trees -->
+  <project name="device_xiaomi_sky"
+           path="device/xiaomi/sky"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+  <project name="device_xiaomi_sm4450-common"
+           path="device/xiaomi/sm4450-common"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+  <!-- Kernel: GKI 6.12 base with the CLO platform overlay applied -->
+  <project name="kernel_xiaomi_sky"
+           path="kernel/xiaomi/sky"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+  <!-- Device trees for that kernel -->
+  <project name="kernel_xiaomi_sky-devicetrees"
+           path="kernel/xiaomi/sky-devicetrees"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+  <!-- Out-of-tree vendor modules: xiaomi/ plus the techpack trees -->
+  <project name="kernel_xiaomi_sky-modules"
+           path="kernel/xiaomi/sky-modules"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+  <!-- Recovery: LineageOS fork carrying the SM4450 bring-up commits.
+       remove-project is required: the LineageOS manifest already defines
+       bootable/recovery, and repo refuses duplicate project paths. -->
+  <remove-project name="LineageOS/android_bootable_recovery" />
+  <project name="android_bootable_recovery"
+           path="bootable/recovery"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+  <!-- Hardware support libraries (libinit helpers, touch, displayfeature) -->
+  <project name="LineageOS/android_hardware_xiaomi"
+           path="hardware/xiaomi"
+           revision="lineage-24.0" />
+
+  <!-- Proprietary vendor blobs, extracted from the river_jp image -->
+  <project name="vendor_xiaomi_sm4450-common"
+           path="vendor/xiaomi/sm4450-common"
+           remote="sky-org"
+           revision="lineage-24.0" />
+
+</manifest>
